@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A letter for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;font-family:Lora,serif;color:#5c101f;text-align:center;background:repeating-linear-gradient(90deg,#3a0913 0 4px,#46101b 4px 8px)}
+#lock{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(to bottom right,transparent 49.8%,#d9cab0 50%,transparent 50.4%) top left/50% 45% no-repeat,linear-gradient(to bottom left,transparent 49.8%,#d9cab0 50%,transparent 50.4%) top right/50% 45% no-repeat,#eadfca}
+.seal{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,#8f2435,#520c18);box-shadow:0 5px 12px #0006,inset 0 0 0 9px #0002;color:#f4e9da;font-size:36px;line-height:92px;margin:0 auto}
+input{margin-top:24px;border:0;border-bottom:1px solid #5c101f;background:none;text-align:center;font-size:20px;width:160px;color:inherit}
+button{margin-top:16px;border:0;background:none;color:inherit;font:bold 16px Lora,serif;letter-spacing:3px;cursor:pointer}
+main{max-width:360px;margin:auto;padding:70px 16px 40px}
+.card{background:#f5efe3;padding:0 22px 26px;box-shadow:0 10px 24px #0008;font-size:19px;line-height:1.75}
+.card .seal{position:relative;top:-46px;margin-bottom:-30px}
+.card p{text-align:left;margin:0}
+.player{margin-top:40px;color:#f4e9da}
+.player h2{margin:0;font-weight:400}
+iframe{width:100%;height:200px;border:0;margin-top:14px}
+.last{margin-top:80px;padding-bottom:30px}
+.heart{position:relative;top:-40px;font-size:100px;line-height:80px;color:#7a1626;text-shadow:0 4px 8px #0006}
+#lock{transition:transform .9s ease-in,opacity .9s}
+#lock.go{transform:translateY(-100%);opacity:0;pointer-events:none}
+.fall{position:fixed;top:-40px;z-index:3;color:#e0526b;pointer-events:none;animation:fall 4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+summary{list-style:none;cursor:pointer;height:190px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px #0008;background:linear-gradient(to bottom right,transparent 49.6%,#d9cab0 50%,transparent 50.6%) top left/50% 60% no-repeat,linear-gradient(to bottom left,transparent 49.6%,#d9cab0 50%,transparent 50.6%) top right/50% 60% no-repeat,#eadfca}
+summary::-webkit-details-marker{display:none}
+.note{margin-top:14px;padding-top:20px;animation:up .8s ease}
+@keyframes up{from{opacity:0;transform:translateY(-60px)}}
+</style>
+</head>
+<body>
+<div id="lock">
+  <div class="seal">♥</div>
+  <h2>Mahmoud</h2>
+  <button id="open">OPEN</button>
+</div>
+<main>
+  <div class="card">
+    <div class="seal">❀</div>
+    <h3>Happy Birthday, Mahmoud</h3>
+    <p>I'm so lucky to have you in my life. I hope this year brings you all the happiness and success you deserve. I wish to be by your side for every birthday to come, making more beautiful memories together. You mean more to me than words can ever express.</p>
+  </div>
+  <div class="player">
+    <h2>Ana Bahebak</h2>
+    <small>BAHAA SULTAN</small>
+    <iframe id="song" title="Ana Bahebak" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <details class="last">
+    <summary><div class="seal">♥</div></summary>
+    <div class="card note">♥<h3>Wherever we go, we go together.</h3></div>
+  </details>
+</main>
+<script>
+document.getElementById("open").onclick = () => {
+  song.src = "https://www.youtube.com/embed/q9_PMcpbcWU?start=47&autoplay=1&playsinline=1";
+  lock.classList.add("go");
+    for (let i = 0; i < 40; i++) {
+      const h = document.createElement("span");
+      h.className = "fall";
+      h.textContent = "♥";
+      h.style.left = Math.random() * 95 + "vw";
+      h.style.fontSize = 14 + Math.random() * 22 + "px";
+      h.style.animationDelay = Math.random() * 3 + "s";
+      h.onanimationend = () => h.remove();
+      document.body.append(h);
+    }
+};
+</script>
+</body>
+</html>
